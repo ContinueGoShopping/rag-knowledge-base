@@ -1,0 +1,13 @@
+平台变更管理 OPS-INC-24｜移动端版本灰度发布
+灰度用于观察新版本在限定范围内的运行表现。移动客户端按安装实例分组，后台服务的流量比例由网关团队另行控制。即使同一名员工使用两部手机，两个安装实例也可能落在不同组。卸载后重新安装会产生新实例，复测时应记录原实例是否仍在观察组。内部验证通道的设备不计入公开灰度分母。
+发布负责人准备变更摘要、兼容范围、发布包编号及观察指标。数据工程师核对客户端上报的事件名称和仪表盘过滤条件。只更新文案的版本也要核对启动和登录路径，不要用开发人员本机的运行情况代替公开通道的观测。客服收到本次变更的常见问题和临时应对办法后，才可以开始第一批分发。
+
+Release console glossary
+The eligible population includes active installations on supported operating systems that are entitled to receive the build. The exposed cohort is the subset offered the new build. An offer does not guarantee installation. Use the adoption view to see which clients have actually launched the new version.
+A crash-free session is a completed session with no crash event. An installation may contribute several sessions during one observation window. Crash-free users and crash-free sessions have different denominators. The quality panel labels the selected denominator next to the chart title. Always export the version filter and the observation window along with the chart.
+Paused stops new offers. A device that already obtained an offer may still finish its download. Withdrawing a build from the catalog prevents future downloads but does not replace a copy already installed on a device. A corrective build needs its own release entry and must pass the same eligibility checks.
+The control cohort remains on the previous public build. When comparing versions, match platform and region first. A sudden change in the ratio of tablets to phones can shift a combined graph even when the individual device groups show no regression. The diagnostics panel includes the device mix for each observation window.
+
+值班时如何决策
+每批放量后先观察四十分钟，再决定是否进入下一批。监控上报有延迟时，从数据重新齐全的时刻开始计时。判断新增异常是否与发布有关，应先比较相同系统版本、相同区域的对照组。若发现订单重复提交，立即暂停放量并通知交易值班组，不等观察窗口结束。其他单个非关键界面的问题由产品负责人决定是否继续保持现有分组。
+暂停后，发布负责人在 OPS-INC-24R 记录受影响构建号、暂停时间和下一次检查时间。此表用于发布决策，不代替线上事件复盘表。客服应区分已经升级和尚未升级的客户，避免建议已安装的客户反复检查更新。修复版本上线后保留问题版本的观察面板，直到最后一个活跃的旧版本群组达到支持团队约定的观察终点。

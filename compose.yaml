@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ZHIPU_API_KEY: "${ZHIPU_API_KEY:-}"
+      ZHIPU_CHAT_MODEL: "${ZHIPU_CHAT_MODEL:-glm-5.3-flash}"
+      RAG_MAX_DISTANCE: "${RAG_MAX_DISTANCE:-0.65}"
+      RAG_MODEL_TIMEOUT: "${RAG_MODEL_TIMEOUT:-90}"
+      RAG_MODEL_RETRIES: "${RAG_MODEL_RETRIES:-0}"
+    volumes:
+      - knowledge:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+  ui:
+    build: .
+    command: ["python", "-m", "streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      RAG_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+volumes:
+  knowledge:

@@ -1,0 +1,629 @@
+{
+  "version": "v2",
+  "parent_sha256": "f7a80ea29aa6c37d016611d71b4b5ac995b12ba4c971655aa979ee13310722ab",
+  "dataset_sha256": "51c875f7b0c1f64b53a9903e17669e57e4a9c553e0057c0518eb9fb3e6d06ae9",
+  "created_utc": "2026-12-28T09:04:30.140861+00:00",
+  "review": "AI 辅助语义复核与自动规则，未使用检索排名、命中或生成答案。未作人工复核。",
+  "checks": [
+    "ID与标准化题文唯一",
+    "来源、组、近似题文与引文跨集隔离",
+    "证据在原文唯一且字符区间可回切",
+    "题型与可回答性一致",
+    "固定500/100原文覆盖与跨段真实性"
+  ],
+  "counts": {
+    "dev": 70,
+    "test": 30
+  },
+  "changes": [
+    {
+      "id": "leave_1",
+      "split": "dev",
+      "basis": "建议增加“连续”二字。分两段休假与连续三个工作日的申请条件可能不同。",
+      "changes": {
+        "question": {
+          "before": "一次请三个工作日的年假，需要提前多久申请？",
+          "after": "连续请三个工作日的年假，需要提前多久申请？"
+        }
+      }
+    },
+    {
+      "id": "leave_4",
+      "split": "dev",
+      "basis": "原文用“三月三十一日前”，答案写“最晚三月三十一日”。建议照录原文，避免推断当天是否包含。",
+      "changes": {
+        "reference": {
+          "before": "提前五个工作日，最晚次年三月三十一日用完。",
+          "after": "提前五个工作日申请。上年结转的年假应在次年三月三十一日前用完。"
+        }
+      }
+    },
+    {
+      "id": "expense_3",
+      "split": "dev",
+      "basis": "“电子票”可能指车票，截图与聊天预览图也有区别。建议明确为报销用电子发票截图。",
+      "changes": {
+        "question": {
+          "before": "同事发来的电子票截图能直接给财务当附件吗？",
+          "after": "同事在聊天里发来的电子发票截图，能直接给财务当报销附件吗？"
+        }
+      }
+    },
+    {
+      "id": "travel_2",
+      "split": "dev",
+      "basis": "同段还有驻点供三餐时无餐补的例外。建议补充“未由驻点提供三餐”，或把例外写入答案并延长证据。",
+      "changes": {
+        "reference": {
+          "before": "按全天标准的一半计发。",
+          "after": "通常按全天标准的一半计发。驻点项目提供三餐的日期无餐补。"
+        },
+        "evidence": {
+          "before": [
+            {
+              "doc_id": "travel",
+              "quote": "出发和返程同日的短途差旅，餐补按全天标准的一半计发。",
+              "start": 381,
+              "end": 407
+            }
+          ],
+          "after": [
+            {
+              "doc_id": "travel",
+              "quote": "出发和返程同日的短途差旅，餐补按全天标准的一半计发。驻点项目提供三餐的日期无餐补。",
+              "start": 381,
+              "end": 422
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vpn_4",
+      "split": "dev",
+      "basis": "首条引文遗漏故障码。建议向前纳入“客户端出现 E701 表示设备时间与认证服务偏差过大。”以绑定操作条件。",
+      "changes": {
+        "reference": {
+          "before": "打开自动校时后重连；从帮助菜单导出最近十五分钟的诊断包。",
+          "after": "打开系统自动校时，完成同步后重新连接。若重试仍失败，从“帮助”菜单导出最近十五分钟的诊断包。"
+        },
+        "evidence": {
+          "before": [
+            {
+              "doc_id": "vpn",
+              "quote": "请打开系统的自动校时，完成同步后重新连接。",
+              "start": 66,
+              "end": 87
+            },
+            {
+              "doc_id": "vpn",
+              "quote": "重试仍失败时，从“帮助”菜单导出最近十五分钟的诊断包。",
+              "start": 556,
+              "end": 583
+            }
+          ],
+          "after": [
+            {
+              "doc_id": "vpn",
+              "quote": "客户端出现 E701 表示设备时间与认证服务偏差过大。请打开系统的自动校时，完成同步后重新连接。",
+              "start": 39,
+              "end": 87
+            },
+            {
+              "doc_id": "vpn",
+              "quote": "重试仍失败时，从“帮助”菜单导出最近十五分钟的诊断包。",
+              "start": 556,
+              "end": 583
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "assets_1",
+      "split": "test",
+      "basis": "问题缺少出差情境，代还权限可能被理解为通用规则。建议题首加“出差在外时”。",
+      "changes": {
+        "question": {
+          "before": "临时借来的设备可以交给谁代还？",
+          "after": "出差在外时，临时借来的设备可以交给谁代还？"
+        }
+      }
+    },
+    {
+      "id": "secondment_1",
+      "split": "dev",
+      "basis": "建议明确“日常请假”。长期病假需两方共同确认，题干泛指请假。",
+      "changes": {
+        "question": {
+          "before": "借调之后，请假和季度绩效定级分别是谁拍板？",
+          "after": "借调之后，日常请假和季度绩效定级分别是谁拍板？"
+        }
+      }
+    },
+    {
+      "id": "secondment_2",
+      "split": "dev",
+      "basis": "建议把“没有累计月数上限”改为“未说明累计月数上限”，避免理解成可以无限延期。",
+      "changes": {
+        "reference": {
+          "before": "通知给出延期程序，没有累计月数上限。",
+          "after": "通知给出了延期程序，未说明包含所有延期的累计月数上限。"
+        }
+      }
+    },
+    {
+      "id": "freight_2",
+      "split": "dev",
+      "basis": "规程限境外合作展厅的非销售样品，建议将“寄到海外”明确为“免费寄到境外合作展厅”。",
+      "changes": {
+        "question": {
+          "before": "展览样机寄到海外后发现快递账单不对，还来得及找谁提出，期限从哪天算？",
+          "after": "把非卖的展览样机寄给海外合作展厅后，发现快递账单不对，要找谁提出异议，期限从哪天算、有多久？"
+        }
+      }
+    },
+    {
+      "id": "advance_2",
+      "split": "dev",
+      "basis": "建议将“没有”改为“不能据此判断票据是否过审”，以免被误读为已经确认未通过。",
+      "changes": {
+        "reference": {
+          "before": "没有，只确认收回现金。",
+          "after": "不能据此判断票据是否过审。“余额已回”只确认现金已收回。"
+        }
+      }
+    },
+    {
+      "id": "reconcile_1",
+      "split": "dev",
+      "basis": "“能分摊到几张发票吗”可能被当作问数量上限。建议改为“能否分摊到多张发票”。",
+      "changes": {
+        "question": {
+          "before": "渠道一笔到账能分摊到几张发票吗？如果过账才发现分错了，谁发起反认领、谁复核？",
+          "after": "渠道一笔到账能分摊到多张发票吗？如果过账才发现分错了，谁发起反认领、谁复核？"
+        }
+      }
+    },
+    {
+      "id": "release_3",
+      "split": "test",
+      "basis": "参考答案提到停止新邀请，现有证据仅支持已获邀请者仍可下载。请将前句“Paused stops new offers.”一并纳入。",
+      "changes": {
+        "evidence": {
+          "before": [
+            {
+              "doc_id": "release",
+              "quote": "A device that already obtained an offer may still finish its download.",
+              "start": 1021,
+              "end": 1091
+            }
+          ],
+          "after": [
+            {
+              "doc_id": "release",
+              "quote": "Paused stops new offers. A device that already obtained an offer may still finish its download.",
+              "start": 996,
+              "end": 1091
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "notes": {
+    "leave_1": {
+      "flag": true,
+      "note": "建议增加“连续”二字。分两段休假与连续三个工作日的申请条件可能不同。"
+    },
+    "leave_2": {
+      "flag": false,
+      "note": "与 leave_1 同集同义，属于有意改写。汇总时应注意同一事实被计两次。"
+    },
+    "leave_3": {
+      "flag": false,
+      "note": "最小单位已区分两个账户。"
+    },
+    "leave_4": {
+      "flag": true,
+      "note": "原文用“三月三十一日前”，答案写“最晚三月三十一日”。建议照录原文，避免推断当天是否包含。"
+    },
+    "leave_5": {
+      "flag": false,
+      "note": "只说明余额使用和结转，未给入职首年额度。",
+      "anchor": "新年度发放"
+    },
+    "expense_1": {
+      "flag": false,
+      "note": "起点为开票，非收件时间。"
+    },
+    "expense_2": {
+      "flag": false,
+      "note": "核对例外事项及含八十元的边界。"
+    },
+    "expense_3": {
+      "flag": true,
+      "note": "“电子票”可能指车票，截图与聊天预览图也有区别。建议明确为报销用电子发票截图。"
+    },
+    "expense_4": {
+      "flag": false,
+      "note": "期限和说明人需分别查首尾两条。"
+    },
+    "expense_5": {
+      "flag": false,
+      "note": "天文卫星名称超出制度范围。"
+    },
+    "travel_1": {
+      "flag": false,
+      "note": "默认席别与携带样机的特殊情况可区分。"
+    },
+    "travel_2": {
+      "flag": true,
+      "note": "同段还有驻点供三餐时无餐补的例外。建议补充“未由驻点提供三餐”，或把例外写入答案并延长证据。"
+    },
+    "travel_3": {
+      "flag": false,
+      "note": "二类上限按人按晚计算。"
+    },
+    "travel_4": {
+      "flag": false,
+      "note": "席别与返程后时限属两条独立规定。"
+    },
+    "travel_5": {
+      "flag": false,
+      "note": "仅列境内餐补比例，借调差旅也未给境外美元额度。",
+      "anchor": "驻点项目提供"
+    },
+    "rooms_1": {
+      "flag": false,
+      "note": "从预订开始计算，口语“打卡”可理解为签到。"
+    },
+    "rooms_2": {
+      "flag": false,
+      "note": "第一步查电源，重连在后。"
+    },
+    "rooms_3": {
+      "flag": false,
+      "note": "两条证据回答两类场地的差异，可在同一窗口核对。"
+    },
+    "rooms_4": {
+      "flag": false,
+      "note": "自动释放与主动结束分属不同操作。"
+    },
+    "rooms_5": {
+      "flag": false,
+      "note": "会议空间制度未涉及棋类开局。"
+    },
+    "vpn_1": {
+      "flag": false,
+      "note": "已连接与正在建立连接有别。"
+    },
+    "vpn_2": {
+      "flag": false,
+      "note": "限定员工客户端后，与访客同号错误可区分。"
+    },
+    "vpn_3": {
+      "flag": false,
+      "note": "网关域名故障对应换网。"
+    },
+    "vpn_4": {
+      "flag": true,
+      "note": "首条引文遗漏故障码。建议向前纳入“客户端出现 E701 表示设备时间与认证服务偏差过大。”以绑定操作条件。"
+    },
+    "vpn_5": {
+      "flag": false,
+      "note": "文中等待会话结束、诊断包时长均不能推出空闲断线时限。",
+      "anchor": "等待当前会话结束"
+    },
+    "backup_1": {
+      "flag": false,
+      "note": "目录批准人区别于单文件确认人。"
+    },
+    "backup_2": {
+      "flag": false,
+      "note": "默认旁路，另行申请替换不冲突。"
+    },
+    "backup_3": {
+      "flag": false,
+      "note": "日与周使用不同保留单位。"
+    },
+    "backup_4": {
+      "flag": false,
+      "note": "日快照周期、通知后验收时限分别有依据。"
+    },
+    "backup_5": {
+      "flag": false,
+      "note": "企业差旅材料也未涉及京都花期。"
+    },
+    "purchase_1": {
+      "flag": false,
+      "note": "税和同合同附加费均被纳入。"
+    },
+    "purchase_2": {
+      "flag": false,
+      "note": "原厂唯一渠道可申请，未承诺批准。"
+    },
+    "purchase_3": {
+      "flag": false,
+      "note": "数量差异及两名签字人均有原文。"
+    },
+    "purchase_4": {
+      "flag": false,
+      "note": "“达到”含两万元，付款材料需另查。"
+    },
+    "purchase_5": {
+      "flag": false,
+      "note": "采购比价及验收均无年度淘汰分数线。",
+      "anchor": "采购决定由"
+    },
+    "training_1": {
+      "flag": false,
+      "note": "按开课前工作日计算。"
+    },
+    "training_2": {
+      "flag": false,
+      "note": "两份材料同在登记条款。"
+    },
+    "training_3": {
+      "flag": false,
+      "note": "一千元指年度额度，非每次报销额。"
+    },
+    "training_4": {
+      "flag": false,
+      "note": "课前交纲和受资助后分享各有时限。"
+    },
+    "training_5": {
+      "flag": false,
+      "note": "人事审核及逾期申请规则都未给申诉期。",
+      "anchor": "进入人事审核"
+    },
+    "assets_1": {
+      "flag": true,
+      "note": "问题缺少出差情境，代还权限可能被理解为通用规则。建议题首加“出差在外时”。"
+    },
+    "assets_2": {
+      "flag": false,
+      "note": "时限与能否获准续借是不同问题。"
+    },
+    "assets_3": {
+      "flag": false,
+      "note": "对应遗失，外壳损坏另走维修。"
+    },
+    "assets_4": {
+      "flag": false,
+      "note": "设备种类、自然日均明确。"
+    },
+    "assets_5": {
+      "flag": false,
+      "note": "企业资料中没有烘焙工艺。"
+    },
+    "incident_1": {
+      "flag": false,
+      "note": "以首次有效告警为起点。"
+    },
+    "incident_2": {
+      "flag": false,
+      "note": "同时要求观察足时且无新增异常。"
+    },
+    "incident_3": {
+      "flag": false,
+      "note": "创建人和三项内容齐全，勿与发布暂停表混淆。"
+    },
+    "incident_4": {
+      "flag": false,
+      "note": "两级接手时限有直接对照。"
+    },
+    "incident_5": {
+      "flag": false,
+      "note": "接手和观察窗口都非复盘表提交期限。",
+      "anchor": "事件复盘表"
+    },
+    "rotation_1": {
+      "flag": false,
+      "note": "互换且双方补足工时，区别于顶岗。"
+    },
+    "rotation_2": {
+      "flag": false,
+      "note": "归月与工时申诉分属两条，可在答案保留“两端”限定。"
+    },
+    "rotation_3": {
+      "flag": false,
+      "note": "一小时落在不足两小时内，顺序明确。"
+    },
+    "secondment_1": {
+      "flag": true,
+      "note": "建议明确“日常请假”。长期病假需两方共同确认，题干泛指请假。"
+    },
+    "secondment_2": {
+      "flag": true,
+      "note": "建议把“没有累计月数上限”改为“未说明累计月数上限”，避免理解成可以无限延期。",
+      "anchor": "可走延期确认"
+    },
+    "freight_1": {
+      "flag": false,
+      "note": "F72 对应重复燃油费。"
+    },
+    "freight_2": {
+      "flag": true,
+      "note": "规程限境外合作展厅的非销售样品，建议将“寄到海外”明确为“免费寄到境外合作展厅”。"
+    },
+    "freight_3": {
+      "flag": false,
+      "note": "计费重量和仓库实重分列。"
+    },
+    "advance_1": {
+      "flag": false,
+      "note": "在途上限以现场为单位，未用余额和凭证时限不同。"
+    },
+    "advance_2": {
+      "flag": true,
+      "note": "建议将“没有”改为“不能据此判断票据是否过审”，以免被误读为已经确认未通过。"
+    },
+    "rail_1": {
+      "flag": false,
+      "note": "同一项目、车次和目的地条件齐全，个别改签要拆单。"
+    },
+    "rail_2": {
+      "flag": false,
+      "note": "团体月结仍需个人勾选。"
+    },
+    "rail_3": {
+      "flag": false,
+      "note": "费用示例说手续费归属，没给比例或计费阶梯。",
+      "anchor": "一笔手续费"
+    },
+    "venue_1": {
+      "flag": false,
+      "note": "包场有独立规则，普通会议室不能类推。"
+    },
+    "venue_2": {
+      "flag": false,
+      "note": "时点是离场前，双方明确。"
+    },
+    "identity_1": {
+      "flag": false,
+      "note": "访客工作台和员工客户端须分文档核对，VPN 部分也在同集单独设问。"
+    },
+    "identity_2": {
+      "flag": false,
+      "note": "供应商作为外部评审员时适用，续邀下载权限另有规定。"
+    },
+    "identity_3": {
+      "flag": false,
+      "note": "单链接限指定项目，不表示账号并行总数受同一限制。",
+      "anchor": "只能用于指定项目"
+    },
+    "archive_1": {
+      "flag": false,
+      "note": "Ready 起算，是否下载不影响。"
+    },
+    "archive_2": {
+      "flag": false,
+      "note": "英文说明是开始读取，并未承诺已可领取。"
+    },
+    "consignment_1": {
+      "flag": false,
+      "note": "适用完好退料，退回当月列负数。"
+    },
+    "consignment_2": {
+      "flag": false,
+      "note": "原文明确到货差异另处理，可在答案开头加“不是”。"
+    },
+    "consignment_3": {
+      "flag": false,
+      "note": "按合同计算，未给通用赔付倍数。",
+      "anchor": "按约定计算赔付"
+    },
+    "reconcile_1": {
+      "flag": true,
+      "note": "“能分摊到几张发票吗”可能被当作问数量上限。建议改为“能否分摊到多张发票”。"
+    },
+    "reconcile_2": {
+      "flag": false,
+      "note": "金额小不能改变银行扣费的性质。"
+    },
+    "inventory_1": {
+      "flag": false,
+      "note": "17A 是库位冲突，补打对应 71A。"
+    },
+    "inventory_2": {
+      "flag": false,
+      "note": "离线操作边界与交班保管分别有依据。"
+    },
+    "inventory_3": {
+      "flag": false,
+      "note": "企业语料没有行星气象对比。"
+    },
+    "booking_1": {
+      "flag": false,
+      "note": "候补确认与签到计时起点不同。"
+    },
+    "booking_2": {
+      "flag": false,
+      "note": "英文段落明确重发归并字段。"
+    },
+    "dispatch_1": {
+      "flag": false,
+      "note": "保障条件、批准人及签收后时限齐备。"
+    },
+    "dispatch_2": {
+      "flag": false,
+      "note": "实物核验后由区域仓出具。"
+    },
+    "dispatch_3": {
+      "flag": false,
+      "note": "只说记录划痕与核责，没有长度单价。",
+      "anchor": "出现划痕"
+    },
+    "settlement_1": {
+      "flag": false,
+      "note": "跨季订单分支付和签收两个口径。"
+    },
+    "settlement_2": {
+      "flag": false,
+      "note": "原季度重算与本期抵扣分别对应问题两部分。"
+    },
+    "lab_1": {
+      "flag": false,
+      "note": "每次需独立保留，不能只留均值。"
+    },
+    "lab_2": {
+      "flag": false,
+      "note": "送校与故障送修表号直接对照。"
+    },
+    "lab_3": {
+      "flag": false,
+      "note": "委外证书要求及校准程序均未给单台预算。",
+      "anchor": "委外机构"
+    },
+    "cert_1": {
+      "flag": false,
+      "note": "复看和重新试讲所需材料不同。"
+    },
+    "cert_2": {
+      "flag": false,
+      "note": "答辩不计展示时长，续聘次数在本聘期内计算。"
+    },
+    "release_1": {
+      "flag": false,
+      "note": "常规观察窗口明确，异常紧急暂停属例外。"
+    },
+    "release_2": {
+      "flag": false,
+      "note": "暂停表与线上事件复盘表的字段不同。"
+    },
+    "release_3": {
+      "flag": true,
+      "note": "参考答案提到停止新邀请，现有证据仅支持已获邀请者仍可下载。请将前句“Paused stops new offers.”一并纳入。"
+    },
+    "maintenance_1": {
+      "flag": false,
+      "note": "首次通知提前量与恢复发布人分别有据。"
+    },
+    "maintenance_2": {
+      "flag": false,
+      "note": "只列延期更新和事后复核，未列每小时补偿。",
+      "anchor": "超出预计窗口"
+    },
+    "translation_1": {
+      "flag": false,
+      "note": "引文明示现行术语优先，前文说明冲突情境。"
+    },
+    "translation_2": {
+      "flag": false,
+      "note": "两方共同批准，未与验证人混淆。"
+    },
+    "translation_3": {
+      "flag": false,
+      "note": "语言包与译审材料不涉及鲸类行为。"
+    },
+    "library_1": {
+      "flag": false,
+      "note": "新设计适用性由质量负责人确认。"
+    },
+    "library_2": {
+      "flag": false,
+      "note": "无人预约时一次，顺延十五个自然日。"
+    }
+  }
+}

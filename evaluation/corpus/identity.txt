@@ -1,0 +1,15 @@
+远程协作支持 | NET-ID-31 临时访客的联合登录
+供应商受邀参加产品评审时通过访客工作台进入，无需安装员工 VPN。邀请链接带有签发团队和工作空间标识，只能用于指定项目。浏览器可以同时保存多个组织的身份，但业务系统读取的是当前标签页确认的那一个。邀请人先核对受邀公司的显示名，再让来宾尝试切换组织。
+登录成功只表示身份被认可，能否看到评审资料还取决于项目授权。外部评审员获得的是评论权限，不能修改源文件。团队管理员更改邀请范围后，应把变更原因写进邀请卡，方便值班人员判断哪些权限是预期内的。
+
+诊断事件词典 / Federation support notes
+The subject is the stable identifier supplied by the partner directory. A returning reviewer may retain the same email address after moving to a new business unit. Compare the issuer and the subject together. Matching display names alone do not establish that two invitations belong to the same person.
+Audience identifies the intended service. An event issued for the partner lobby cannot be used to infer that the project workspace has admitted the visitor. A successful status in the lobby followed by a missing project tile is usually a reason to check membership with the host. Collect the event time and the public case reference only.
+Provisioning has a separate clock. The visible invitation can arrive before the first membership update has reached the project directory. During a scheduled sync the status panel shows the last completed update and the next planned run. Do not send duplicate invitations while an update is in progress. The host can check the pending record in the member list.
+
+同号错误如何区分
+访客工作台的 E701 表示当前组织与邀请签发组织不一致。让来宾切换到邀请指定的组织，再从邀请邮件打开项目。此处不调整电脑时钟。若错误来自员工远程连接客户端，请转网络支持组处理，并在工单中注明应用名称。访客页的 E710 表示邀请绑定的工作空间已经归档，由内部项目负责人确认是否另建评审。
+页面只显示空白卡片时，检查访问时间是否在评审窗口内。外部来宾登录时间采用活动主办方设定的时区，海外团队务必把活动页里的时区一并告知对方。窗口未到时邀请仍有效，不必让组织管理员重发。若系统显示“成员待确认”，由受邀方的合作管理员完成名册核验。
+
+到期与续邀
+临时评审结束时评论保留在原文档里，访客本人不能再打开评审记录。如需查看整改结果，由原邀请人发起续邀，新窗口从下一次评审实际开始时计算。已经归档的空间不能直接续邀。访客续邀不会继承上一次手工增加的附件下载权限。对方确需下载材料时，由项目资料负责人逐项重新确认。发错邀请后在成员页撤回，同时记录撤回原因和范围。

@@ -1,0 +1,16 @@
+运维日历 OPS-MT-04 | 计划停机与维护通知
+计划停机用于可提前排期的数据库切换、机房设备替换和网络线路调整。正在发生的线上事件通过事件响应流程跟踪，不能临时补一条维护日历来扣减故障时长。维护涉及其他团队提供的共用组件时，应让每个受影响的业务指定一名验证人。客户运营负责梳理需单独沟通的重点用户，工程团队负责给出可观测的影响范围。
+发起人先确认维护目标。若同一个窗口中有两个彼此独立的任务，分别登记计划，并写明执行先后和每项任务最晚可以开始的时间。需要停写时列出最后一笔交易确认方法，涉及报表读取时给出停写期间的显示口径。计划表上的预计持续时间包含操作、验证和必要的恢复时间。
+
+对外通知流程
+影响客户操作的计划维护，至少提前三个工作日发布首次通知。只影响内部报表的维护由业务接口人通知对应团队，无须向所有客户发公告。首次通知明确日期、起止时间、时区、受影响操作和替代渠道。窗口跨过午夜时，结束日期不得省略。客户已经在进行的导出任务是否会中断，由报表负责人给出说明。避免在公告中列出内部主机名、工号和服务依赖图。
+临近大型促销活动时，业务团队可以申请冻结变更。冻结期内仅可安排已经获得例外批准的计划，审批人需说明为何不能推迟。冻结期变化不会自动取消已发出的公告，需在同一公告下补发调整。客户希望单独延期的，先核实该项服务是否具备分区独立维护条件，不能在沟通中直接许诺。
+
+Status page editorial checklist
+Scheduled is the public record that work has been approved and announced. It does not mean the service has stopped. In progress is posted when the operator begins the customer-visible portion of the change. If preparation takes place entirely in the background, keep the public entry scheduled until the first affected operation is restricted.
+Verifying indicates that the principal task has finished but the service team is still checking the result. Customers may be able to sign in before all queued transactions have been reconciled. List the operations that are available and those that are still waiting. Never mark the window complete just because the calendar reached its scheduled end.
+An extension is an update to the existing notice. Keep the original start time and publish the new estimated end time in the same timezone. Where a new estimate is unavailable, publish a time for the next status update instead. A cancellation remains visible in the history so that customers who have rescheduled work can reconcile the notice with their own records.
+
+窗口内的交接
+执行人逐项记录操作完成时间，验证人从客户入口确认实际结果。若恢复预案占用剩余时间，停止新任务，通知当班协调人重新评估窗口。恢复到原版本后也要再次核实交易队列，不能只检查页面能否打开。尚未处理的后台任务单独列出负责人和预计完成时间。
+维护结束后由当班协调人发布恢复通知，业务验证人补交验收记录。超出预计窗口的部分单独标记，留给服务管理组复核。每月排期会上，协调人汇总延期、取消和恢复操作次数，检查窗口长度是否与实际执行情况相符。

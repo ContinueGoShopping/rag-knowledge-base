@@ -1,0 +1,15 @@
+WMS 终端离线作业说明 | 仓储平台 WH-17
+手持机在园区边缘库位可能短时离开无线覆盖。终端右上角出现空心云朵时，本次扫码保存在设备本地。显示绿色回执号后才能确认已写入中心库存。离线期间允许采集库位盘点和整箱移位，不支持直接确认出库。正在办理出库的人员可将托盘停放到复核区，恢复在线后由同一人重新核对装车清单。
+进入冷库前打开当班任务，检查物料目录右下角的更新时间。任务已经派发到另一台手持机时，旧设备上的任务卡呈灰色。库位牌损坏无法识别时，请使用纸质异常单暂记，不要借用相邻货架的标签。堆位改变后先扫起点再扫终点，最后确认托盘号。连扫两个终点标签会触发次序提示，不生成第二笔任务。
+
+接口排查 / Synchronization journal
+A local sequence is assigned by the scanner at the time of capture. It is meaningful only within the current device session. The central journal attaches a receipt number after the warehouse service has accepted a movement. A missing receipt is not sufficient evidence that a transfer failed. The return message may be waiting in the access point queue.
+An upload group contains all pending scans for one operator on one device. The server can acknowledge individual rows in the group while leaving other rows unresolved. A supervisor should compare the local sequence with the receipt list before reassigning the task. Closing the shift while a group is still open moves it to the reconciliation screen. It does not erase the captured scans.
+The journal displays capture time in warehouse time and receipt time in server time. Include the selected warehouse when exporting a screenshot for support. A transfer captured just before the end of a shift may appear on the following day's receipt report without changing the operator responsible for it.
+
+现场巡检人员在日志页看到等待上传的行数持续增加时，应记录所在库区和设备批次，交给无线覆盖维护组排查。只出现单条待传且其后的任务均已确认时，优先查该行的业务冲突记录。
+
+同步冲突与交接
+看到 WH-17A 表示库位在离线期间已经由另一台设备改动。先停止该库位的后续移位，通知当班复核员现场核实。看到 WH-71A 则表示标签已停用，请找物料管理员补打。库位冲突不能靠补打标签消除，换一台终端也不会自动覆盖服务器现有记录。
+重复扫同一托盘时，在待处理列表选中多余的一行并注明“重复采集”，保留实际搬运的记录。若已经有两条中心回执，改由仓储主管开具库存更正单，不能在离线列表删除。充电底座只供电，不等同于恢复网络。
+收班前打印未同步列表，交班人与接班人分别签字。仍有待传数据的手持机留在值班柜，不得恢复出厂设置。次日班长确认所有待传行都有处理结论后，才把设备重新派给其他操作员。

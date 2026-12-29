@@ -1,0 +1,13 @@
+OPS-BK-61｜录制素材冷归档与取回
+此处管理的是市场影像组移交的成片母版及其授权附件。仍在剪辑中的素材存放于制作空间。协作盘日快照只用于找回最近的工作版本，冷归档保留经过审片的交付版本。素材移交后，录制团队继续负责解释片中的授权范围，存储团队维护介质目录。
+归档时为每个发布版本分配独立的素材号。不同语言的字幕可与同一母版共用素材号，但字幕清单上应标记语言、校对人和锁定日期。重新剪辑导致时间线变化时创建新的母版，旧版仍可以按历史素材号定位。申请检索时若只记得展会名称，请先查询发布目录，找到当次播放的具体版本。
+
+供应商返回状态 / Restore job states
+Queued means the archive has accepted a retrieval order and allocated a job reference. Sending the same reference again returns the current order and does not change its position in the queue. The requested object may be on a volume already scheduled for another customer. The elapsed time at this stage is not a measure of transfer speed.
+Staging means that an operator has selected a copy and begun reading the requested objects. Preview images may become available before the master file. A preview is suitable for identifying the intended scene but is not an approved distribution copy. Check the edition and language against the signed release sheet before asking for a new export.
+Ready means the archive has completed its integrity check and placed the requested material in temporary storage. The vendor reports this state once per order. Multiple files can share the same pickup window. An order marked incomplete carries a list of missing objects and a reason for each omission. Contact the media desk before requesting a second read of the same material.
+Expired describes the pickup window, not the retention of the master in the archive. An expired order remains visible for reconciliation. A fresh retrieval order receives its own reference and may appear on a later invoice.
+
+取回值班要点
+标准取回按素材号排队，紧急取回要由品牌总监在订单中确认播出时间。短片预览与原始母版长度不符时检查有无片头倒计时或尾部黑场。取回工单到达 Ready 后，暂存副本保留七十二小时。用户打开预览或开始下载都不会重新计时。外部制作方如需交换文件，由影像组通过交付中心单独分发。
+验收时若只有字幕文件缺失，按原单的缺失清单请求补交，无须整批重读。若素材号本身填错，由申请人承担重新取回的排队时间。已完成的工单上记录目标目录、首次交付时间及验收人。临时副本由系统清理，不能当作永久共享链接放在活动邀请中。

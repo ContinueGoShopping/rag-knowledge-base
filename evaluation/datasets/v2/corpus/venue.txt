@@ -1,0 +1,15 @@
+行政服务 | ADM-RM-12 对外展厅包场与搭建
+会议室和展厅共用预约日历，但展厅对外活动占用内场、前廊和卸货口三个资源。会议室的签到释放设置不作用于包场。组织者需将入场布置时间计入预订时段，活动结束后至少预留四十五分钟用于撤场。只有前廊的活动仍需指派现场联络人，避免与访客接待排队区域交叉。
+销售团队邀请外部搭建商时，活动负责人先在项目下创建临时服务商记录。设计文件中应标出平面尺寸、搭建方向和客户视线。行政在收到完整图纸后安排现场踏勘。入口公共标牌由场馆团队统一制作，外部单位只提供内容和尺寸。需要同声传译时，由主办人确定语言组合，场馆负责确认设备余量。
+
+外部承包商须知 / Load-in instructions for visiting crews
+The time shown on the booking is the first permitted access to the hall. A vehicle slot is a separate booking. Arriving at the building before that slot does not give the driver priority in the unloading lane. Leave the flight cases in the assigned holding bay until the hall supervisor has checked the floor plan. Security staff at reception cannot release the equipment lift.
+Use the service entrance shown on the approved drawing. Return empty packaging to the truck after setup. If you intend to keep a shipping case on site, list its footprint on the storage request and attach a label with the event name. The cloakroom cannot accept tools, spare panels or boxes of literature.
+The venue supplies a plain screen and an audio feed from the presentation desk. An additional camera platform changes the seating plan. Tell the host before bringing one in. The rehearsal slot is for playback checks and caption timing. Any presentation file handed to the operator after rehearsal must have a new version number and a named approver.
+
+现场变更
+因客户到场人数增加而临时扩区时，先向场馆值班经理核对相邻区域是否有独立预约。只有空闲区域可以追加，活动主持人不能在原预订中手写扩区。搭建商换车须更新车辆预约，原车的卸货号不随司机转移。需要换人操作展厅升降货梯时，新的操作员也要完成场馆登记。
+展厅内只做产品静态展示的，撤场由行政人员清点陈列架。带电操作演示另由技术联络人核对设备清单。外借的灯架、耳机和展板按领用表逐一销项。发现搭建商材料遗留，请把现场照片和存放位置交给活动负责人，不得混入下一场的搭建物。项目经理按实际占用时段复核场租，若仅临时占用卸货区，请单独列明车辆进出时间。
+
+包场结束后的记录
+离场前由主办方与场馆值班经理共同签署场地复原单 ADM-RM-12R。记录中需区分开场前已有划痕与此次活动新增损伤。场租结算与修复估价分别办理，尚有待定损伤时先注明保留事项，不得扣住已确认的场租单。活动结束后项目负责人可以下载仅含本次活动的时间记录。

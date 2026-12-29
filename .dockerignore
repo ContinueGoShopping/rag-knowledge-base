@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-ui.txt
+!main.py
+!streamlit_app.py
+!.streamlit/config.toml
+!app/**/*.py
+!ui/*.py
+ui/export_results.py
+!ui/theme.css
+!ui/results.json
+!evaluation/__init__.py
+!evaluation/dataset.py
+!evaluation/datasets/v2/questions.jsonl
+!evaluation/datasets/v2/corpus/*.txt
+**/__pycache__/

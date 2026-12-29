@@ -1,0 +1,14 @@
+国际客户中心｜多人预约队列服务协议说明，版本 Q-02
+营运团队在合作展厅开放预约时，先将每个场次的语言、最大参观人数和引导员排班录入日历。一个家庭可以占用多个名额，预约记录数和总人数要分别统计。现场观众可扫描接待台二维码排候补，线上已约满不代表当日没有临时空位。销团不是取消活动，团体记录撤销后散客仍可能入场。
+预约工具的两种时间限制请勿混用。访客拿到候补通知后有十二分钟确认，到场签到允许迟到五分钟。前者从消息服务确认投递成功开始，后者从活动日历中的场次起点开始。因现场排队造成的延误由接待员登记，不能擅自修改开场时间。
+
+候补排序
+每种讲解语言单独维护队列。同场次有人退订时，优先寻找排在最前面且人数不超过空余名额的预约团。两人同行不会被自动拆成两张单人票。若只剩一席，排在前面的两人团保留原队列位置，后面的单人可以先获通知。团队申请人主动改小人数时保留排队时间，增加人数时则以修改时间重新排队。临时新增的导览场次不自动迁移旧队列，访客需要重新选择日期。
+合作方预留名额与普通散客分开计数。活动开始前一天，业务负责人核对合作方回执，把未使用的预留席位转给普通队列。转入普通队列之后不得手工抽回已经确认的席位。讲解员临时缺席导致容量减少时，接待台按受影响的预约逐组联系，不能将最后进入候补的人员直接标成失约。
+
+Partner integration note
+The callback contains a reservation reference, a party size and a hold identifier. A hold belongs to the entire party and expires as a unit. Counting each callback as a new reservation can overstate attendance when a partner requests redelivery. Use the hold identifier to associate all delivery attempts with a single offer.
+A delivered offer is different from an accepted reservation. The host receives an acceptance event after the visitor confirms the complete party. A partner should display an unconfirmed offer as pending even when an email has reached the visitor. The calendar is the authority for the current start time. A forwarded email may reflect an earlier schedule.
+
+关闭当天场次
+现场领队汇总扫码和人工登记两类到场记录。临时加开的导览独立统计，不能并入原场次以提高到场率。开放排队后没有收到候补通知的访客不属于失约。若来宾已确认候补但最终未到，按照普通预约的失约流程处理。核对报表时先比较人数，再看预约单数，最后查重复确认的通知。场次结束后仅保留统计所需的队列时间和人数，不把来宾联系方式发给活动赞助方。

@@ -1,0 +1,15 @@
+渠道运营 | 促销返利、达量奖励及退货追溯 CH-06
+签约渠道在年度协议中选择季度达量奖励、单品促销返利或两种计划同时参加。计划不能从相邻季度自动复制。活动经理按渠道代码、适用商品和活动期间核对协议版本。同一个商品由两家门店分别销售时，若签约主体相同且协议约定合并核算，由渠道总部汇总；单店独立协议不参与合并。
+报表中的净销售额扣除实际退货与经批准的价保差额，不扣除渠道另行承担的配送费用。赠品数量在赠送栏单列，不计入达量奖励件数。多件套装拆分销售时，以协议明确的计量口径核算，不能同时使用整套和单件两组数量。促销资格按订单支付成功时间判定，季度达量奖励按客户签收时间归季。发票日期只用于核对已开票金额。
+
+核算界面
+经办人选定活动后，先看规则版本，再导入订单明细。提交前在“边界订单”页检查最后一天支付但下月签收的记录。促销确认后发生部分退款的，只扣减实际退款对应的商品金额。若退货时没有原活动标识，先按原销售单追查，留待确认的交易不进入本次付款。
+渠道上传的外部单号常常会保留前导零。使用电子表格查看时，将该列设为文本，避免导出时丢失首位。对账过程中如果发现某一门店全部交易都未匹配，优先检查代码是否在月中更换。区域经理可查看门店别名表，但不能自行合并不同合同主体的记录。
+
+Partner statement guide
+Qualifying revenue is shown in the currency of the agreement. A statement may carry separate columns for the eligible retail amount and the promotional allowance. An allowance on the same row is not a second sale. Where the agreement specifies a volume tier, the tier column describes the tier actually earned after returns.
+A debit adjustment links to the original period through the source statement field. The posting period is the first open period after both parties agree on the correction. Partners may see the same order on an initial credit and a later adjustment. The adjustment value is a difference, not a replacement for the value on the initial credit.
+
+跨期调整和争议
+上季度已经发放奖励的订单在本季度退回时，系统回到原季度重算档位，差额在本期抵扣。若重算后仍然停留在原档，只调整该商品对应的金额。重算后跌至下一档时，差额可能涉及同一签约主体的其他订单，财务向渠道出具档位变更明细。双方对签收日期有争议的，由渠道运营调取承运人签收记录，门店上报的入库日期仅供参考。
+经办人锁定明细后，渠道负责人在对账页确认。财务复核结算主体和收款账户，再把已批准的补差行带入结算。不得在备注栏手工增加未通过审批的奖励。发现重复结算时，由原经办人申请冲回并关联两笔凭据，保留渠道的确认说明。

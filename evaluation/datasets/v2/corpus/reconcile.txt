@@ -1,0 +1,15 @@
+财务系统操作手册 FIN-AR-06｜渠道回款认领
+渠道向总部汇入货款时，银行流水由共享中心每日导入，销售运营按订单认领，往来会计负责匹配应收项。出现未识别付款方时，核对合同中的结算主体及补充协议。不要因为付款备注里出现了客户简称就直接计为已收。经销商代终端门店付款时，必须附对应门店的分摊清单。
+一笔到账可以认领多张发票，同一张发票也可以多次认领。选择发票时在右侧查看未收余额；同一客户的外币发票与本币发票分开匹配。发票已经冲红的，将回款暂挂到客户级别，等待替换发票生成后转入。
+
+银行接口附页 / Remittance advice
+The settlement date is the value date reported by the bank. This date can differ from the time at which the file reached the clearing desk. The import timestamp is used to investigate delivery delays. It is not a substitute for the value date when closing a period.
+An end-to-end reference describes the instruction as submitted by the payer. Some partners reuse the same text on every transfer. The bank transaction identifier describes the actual movement and is the first field to compare when checking a possible duplicate. A payment reversed by the bank and later submitted again normally appears as three lines. Link the reversal to the first receipt before allocating the final line.
+Amounts displayed in the settlement currency already reflect the bank conversion. Retain the original amount and currency in the advice tab for the account manager. Replacing a converted amount with the invoice face value makes the outstanding balance appear smaller than the cash received.
+
+如何处理尾差
+客户按约定承担的汇费不得作为销售折扣处理。如果渠道汇款因中间行扣费出现短款，先附银行扣费明细，再向客户经理核实承担方。只有合同明示由澄川承担时，才可将该差额转入财务费用。没有凭据的差额暂列未收，不能用其他订单的多收款抵扣。
+小额舍入误差在同一发票累计不超过两元时，可提交 AR-RND 核销。该功能针对换算尾数，不适用于银行手续费。核销通过后系统记录实际到账额与尾差，不修改原发票金额。若后续发现尾差来自漏录一笔回款，先撤销尾差核销，再补做认领。
+
+月末的反认领
+未过账记录由原经办人撤回。已过账回款须由往来会计在反认领窗口发起，并由资金主管复核。平台保留原始银行流水，只解除本次指定的发票关联。解除后才可以转给同一付款主体下的其他订单。涉及已关闭期间的，系统在当前开放期生成调整记录，原月报保留原有口径。

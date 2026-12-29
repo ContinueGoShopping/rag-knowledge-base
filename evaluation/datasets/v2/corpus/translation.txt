@@ -1,0 +1,13 @@
+品牌内容中心 LC-18 | 产品界面术语、语言包与译审
+项目启动时，产品经理提交准备上线的语言清单和页面范围。已经在用的市场名称优先复用术语库中的批准形式。新功能名称应附使用场景和界面截图。渠道内部的简称不要直接放入对外文案，尤其是容易被理解为计费单位的代码。译审负责人按地区指定母语审阅人员，同一种语言在不同地区可以有各自的术语覆盖记录。
+源文拆分按完整语义处理。数量、单位和名词在某些语言中会发生位置变化，界面开发不得把一句文字切成前后两个固定短语再插入数字。错误提示应把用户可执行的动作与原因放在同一条资源中。按钮文字超过显示范围时请注明可用宽度及是否允许换行，译员可建议短形式，但不能删除必要的否定词。
+
+Instructions for external linguists
+Each entry carries a stable resource key and a note describing the action that opens the screen. The key is a technical identifier. Do not translate it or infer the intended meaning from the final word in the key. A string called close may dismiss a dialog, finish an order, or close an account. Consult the screenshot before choosing a verb.
+Preserve named placeholders including their braces. Variables can move with the grammar of the target language. A literal percent sign in a sample discount is part of the displayed text, while a formatting marker is replaced at runtime. If a screenshot and the source disagree, leave a query on the entry and keep the approved source unchanged until the designer responds.
+A translation memory match shows text used in a previous release. A terminology entry specifies the approved treatment of a concept. Where the two disagree, the active terminology entry takes priority over a translation memory match. An obsolete term may still occur in archived screenshots. Record the old wording in a note rather than reintroducing it into the current interface.
+A locked segment has been approved for this release. If you spot an issue in a locked segment, quote the resource key and provide the screen location in a review comment. Never work around the lock by creating a slightly different key. The product owner decides whether to reopen the entry for editing.
+
+测试与发版
+伪本地化构建用于排查截断、占位符错误和未抽取的文字。切换为实际语言包后，地区审阅员再核对阅读顺序、日期格式和界面中的复数形式。仅在设计稿中看过的文案不能直接勾选“真机通过”。截图时同时显示语言区域和构建号，便于开发定位。若翻译已改而界面未变，先核对打包清单中的资源版本，再决定是否退给译员。
+LC-18B 是语言包冻结后的紧急改词申请，由产品负责人和地区译审共同批准。通过后先在候选构建验证受影响的页面，再导出本次改动涉及的资源键。与该功能无关的译文继续冻结。正式发布后，内容中心将批准的术语写回主库，地区特例保存在覆盖表中。

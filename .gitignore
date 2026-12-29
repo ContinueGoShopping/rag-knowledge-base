@@ -1,0 +1,51 @@
+# Credentials, local preferences and private archives
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.streamlit/secrets.toml
+.local_docs/
+.vscode/
+.idea/
+# Frozen manifest contains local absolute paths. Public results use the V2 dataset digest.
+/evaluation/datasets/v2/protocol.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+
+# Runtime data, model files and logs
+/data/
+/uploads/
+/models/
+/chroma/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.npz
+*.npy
+.cache/
+logs/
+*.log
+*.log.*
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

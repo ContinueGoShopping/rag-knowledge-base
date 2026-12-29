@@ -1,0 +1,16 @@
+国际业务部 | FIN-EX-70 样品跨境寄送与运费结算
+本规程管寄往境外合作展厅的无销售样品。真实订单按销售合同走物流渠道，维修返件交售后团队登记。寄送前由展厅确认可以签收的工作日，仓库按签收窗口倒排发货时间。若同一个展厅当天需要两批样品，请先核实收件部门是否相同。具有不同保管要求的物品不要为了省去一次运费而合箱。
+寄样登记应在承运人取件之前完成。经办人上传展示用途说明和双方确认的样品清单，在清单中分开列出样机、支架和随附耗材。样机即使免费提供，也要在内部资产卡标明原值。物品价值与运费分别核算，不能把价值字段当作可支付金额。财务核对的是对账单实际收取的费用。
+
+承运人回单字段对照 / Carrier billing notes
+Waybill reference identifies a physical shipment. A project may use several waybills and a single waybill may cover multiple cartons. Use the master reference on the finance line. Keep the individual carton labels in the tracking tab so that a partial delivery can be traced without creating a second payment.
+The field named billed weight refers to the weight accepted by the carrier for pricing. The warehouse scale reading belongs in actual weight. Enter the unit shown on the invoice. A variance between the two values may be legitimate when a large display stand travels in a light protective case. Ask for the carrier's calculation sheet before disputing the invoice.
+A correction invoice must carry the original invoice number. When a destination surcharge arrives in a later billing period, route the new invoice through the original project even if the show has closed. The showroom coordinator can confirm delivery but cannot change the billing address after dispatch.
+
+对账时的三种差异
+承运人按月开票，发件人不要凭网页估价发起个人报销。遇到账单多了一笔偏远地区附加费，先由物流专员对照目的地邮编，核实合同列出的服务区间。附加费发生在改址之后的，另附更址确认记录。重复计收燃油费使用差异代码 F72，计费重量有异议使用 F27。两项同时出现时拆成两个异议行，分别标明争议金额。核算员保留原币种，汇率由月结系统统一带入。
+客户临时取消展示后，尚未揽收的运单从寄样台撤销。已揽收且能拦截的，仓库发起退回请求。承运人收取的拦截费计入原展示项目。展厅自己安排退运的，请提前确认运费承担方，避免仓库和展厅各付一遍。
+
+签收与归档
+外箱受损应在签收当日记录箱号并拍摄外观，后续开箱由展厅和承运方共同点验。若只有部分货物到达，请先在对应箱号旁登记实际件数，待全部签收后再确认主运单完成。未找回的样品按资产异常流程处理，财务对账员不得用赔付预估数抵减本期应付运费。
+境外展厅寄样的运费异议须在对账单送达后五个工作日内提交给物流专员。双方确认的差额在下一期对账单中冲抵，争议未决的部分单独列示。批次结束后请把运单、签收回执、差异处理意见和项目号放入同一归档目录。

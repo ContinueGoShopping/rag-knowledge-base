@@ -1,0 +1,209 @@
+{
+  "dataset_sha256": "51c875f7b0c1f64b53a9903e17669e57e4a9c553e0057c0518eb9fb3e6d06ae9",
+  "created_utc": "2026-12-28T09:48:36.548293+00:00",
+  "fixed_parameters": {
+    "embedding": "embedding-3",
+    "dimensions": 1024,
+    "batch": 8,
+    "space": "squared_l2",
+    "collection": "ephemeral per arm, original corpus order, doc_id_chunk_index",
+    "hnsw": {
+      "space": "l2",
+      "ef_construction": 100,
+      "ef_search": 100,
+      "max_neighbors": 16,
+      "resize_factor": 1.2,
+      "sync_threshold": 1000
+    },
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "bm25_tokenizer": "NFKC, casefold, jieba search HMM=False, unique query terms",
+    "dense_k": 5,
+    "bm25_k": 5,
+    "rrf_k": 60,
+    "rrf_ties": [
+      "best_rank",
+      "chunk_id",
+      "document_id",
+      "version_id"
+    ],
+    "reranker": {
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "hashes": {
+        "config.json": "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77",
+        "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+        "model_quint8_avx2.onnx": "6c2513767fb63d008a4377bef7a7a3555433d9436342bb53e35a3a72ffc52d4b"
+      },
+      "pool": 5,
+      "max_tokens": 512,
+      "batch_size": 5,
+      "threads": 4,
+      "provider": "CPUExecutionProvider"
+    },
+    "rerank_truncation": "longest_first right",
+    "rerank_ties": "pool position",
+    "top_k": 3
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "packages": {
+      "numpy": "2.5.5",
+      "chromadb": "1.5.9",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "1.0.0",
+      "jieba": "0.42.1",
+      "zai-sdk": "0.2.3"
+    }
+  },
+  "protocol_sha256": "c3358bd5a0b2e8843abf9312b76ac0b2982180a621cc280bd68a6912ddc15a3e",
+  "development": {
+    "controls": {
+      "A": {
+        "strategy": "fixed",
+        "chunk_size": 500,
+        "overlap": 100
+      },
+      "B": {
+        "strategy": "recursive",
+        "chunk_size": 500,
+        "overlap": 100
+      },
+      "C": {
+        "strategy": "fixed",
+        "chunk_size": 300,
+        "overlap": 60
+      },
+      "D": {
+        "strategy": "fixed",
+        "chunk_size": 800,
+        "overlap": 160
+      }
+    },
+    "compared_arms": [
+      "A",
+      "D"
+    ],
+    "refusal_controls": {
+      "A": {
+        "original": {
+          "route": "dense",
+          "policy": "dense_distance",
+          "threshold": 0.65
+        },
+        "prior_dense": {
+          "route": "dense",
+          "policy": "dense_distance",
+          "threshold": 0.48
+        },
+        "calibrated_dense": {
+          "route": "dense",
+          "policy": "dense_distance",
+          "threshold": 0.48
+        },
+        "bm25_empty": {
+          "route": "bm25",
+          "policy": "empty_only",
+          "threshold": null
+        },
+        "hybrid_empty": {
+          "route": "rrf",
+          "policy": "empty_only",
+          "threshold": null
+        },
+        "reranked_empty": {
+          "route": "reranked",
+          "policy": "empty_only",
+          "threshold": null
+        },
+        "prior_logit": {
+          "route": "reranked",
+          "policy": "rerank_logit",
+          "threshold": -2.5
+        },
+        "calibrated_logit": {
+          "route": "reranked",
+          "policy": "rerank_logit",
+          "threshold": -2.5
+        }
+      },
+      "D": {
+        "original": {
+          "route": "dense",
+          "policy": "dense_distance",
+          "threshold": 0.65
+        },
+        "prior_dense": {
+          "route": "dense",
+          "policy": "dense_distance",
+          "threshold": 0.48
+        },
+        "calibrated_dense": {
+          "route": "dense",
+          "policy": "dense_distance",
+          "threshold": 0.49
+        },
+        "bm25_empty": {
+          "route": "bm25",
+          "policy": "empty_only",
+          "threshold": null
+        },
+        "hybrid_empty": {
+          "route": "rrf",
+          "policy": "empty_only",
+          "threshold": null
+        },
+        "reranked_empty": {
+          "route": "reranked",
+          "policy": "empty_only",
+          "threshold": null
+        },
+        "prior_logit": {
+          "route": "reranked",
+          "policy": "rerank_logit",
+          "threshold": -2.5
+        },
+        "calibrated_logit": {
+          "route": "reranked",
+          "policy": "rerank_logit",
+          "threshold": -1.75
+        }
+      }
+    }
+  },
+  "final_test": {
+    "split": "test",
+    "recalibrate": false,
+    "one_pass": true,
+    "primary": {
+      "arm": "D",
+      "strategy": "hybrid",
+      "dense_k": 5,
+      "bm25_k": 5,
+      "rrf_k": 60,
+      "rerank": true,
+      "rerank_pool": 5,
+      "top_k": 3,
+      "rejection": {
+        "enabled": true,
+        "rerank_min_score": -2.5
+      }
+    },
+    "controls": {
+      "dense_only": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "full_comparison": [
+        "A",
+        "D"
+      ],
+      "policies": "Use development.refusal_controls values without scanning or refitting. Primary fixed before holdout."
+    },
+    "metrics": "Unfiltered top 3 macro evidence recall, any-hit, first reciprocal rank and Hit@1 for answerable only. Multi complete over all with >1 evidence. Score entire returned chunks using exact canonical spans. Report truncations separately. False refusals over answerable and correct refusals over negatives including by subtype. Service failures invalidate run."
+  }
+}
