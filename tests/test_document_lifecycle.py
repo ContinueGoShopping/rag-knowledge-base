@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -25,6 +26,28 @@ OPTIONS = dict(strategy="fixed", chunk_size=500, overlap=100)
 def encode(texts, *, model, dimensions):
     # Old/deleted chunks are nearer to the query than the new or unaffected ones.
     return [[0.0 if t.startswith("A") else .5] + [0.0] * (dimensions - 1) for t in texts]
+
+
+def wait_for_chroma_release(directory):
+    # Chroma 1.5.9 can return from close() before native SQLite handles close.
+    if sys.platform != "win32":
+        return
+    import _winapi
+
+    database = str(directory / "chroma.sqlite3")
+    deadline = time.monotonic() + 5
+    while True:
+        try:
+            # Zero sharing requires exclusive access without modifying the file.
+            handle = _winapi.CreateFile(database, _winapi.FILE_GENERIC_READ, 0, 0,
+                                        _winapi.OPEN_EXISTING, 0, 0)
+        except PermissionError as exc:
+            if exc.winerror != 32 or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.01)
+        else:
+            _winapi.CloseHandle(handle)
+            return
 
 
 def interrupted_worker(root):
@@ -77,8 +100,12 @@ class LifecycleCase(unittest.TestCase):
         self.enterContext(patch("app.services.llm.ZhipuAiClient", side_effect=AssertionError))
         self.embed = self.enterContext(patch("app.services.document_processor.embed_texts", side_effect=encode))
         self.query_embed = self.enterContext(patch.object(retriever, "embed_texts", side_effect=encode))
-        self.db = self.enterContext(chromadb.PersistentClient(path=str(root / "temporary_vectors")))
+        vectors = root / "temporary_vectors"
+        # Cleanups run in reverse order: stop the app, close Chroma, verify release, remove root.
+        self.addCleanup(wait_for_chroma_release, vectors)
+        self.db = self.enterContext(chromadb.PersistentClient(path=str(vectors)))
         self.collections = {}
+        self.addCleanup(self.collections.clear)
 
         def collection(model, dimensions):
             name = vector_store.collection_name(model, dimensions)
@@ -87,6 +114,7 @@ class LifecycleCase(unittest.TestCase):
             return self.collections[name]
 
         self.collection = collection(*vector_store.LEGACY_PROFILE)
+        self.addCleanup(delattr, self, "collection")
         self.enterContext(patch.object(vector_store, "managed_collection", side_effect=collection))
         self.enterContext(patch.object(retriever, "managed_collection", side_effect=collection))
         self.client = self.enterContext(TestClient(app))
