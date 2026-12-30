@@ -84,7 +84,7 @@ def test_empty_chunks():
 @requires_live
 def test_real_prompt():
 
-    question = "这个作业最后交报告的格式是什么样的？"
+    question = "OPS-INC-42R 谁来建，需要写哪些内容？"
 
     chunks = retrieve_chunks(question, top_k=3)
 

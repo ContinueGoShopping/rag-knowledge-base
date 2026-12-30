@@ -25,7 +25,7 @@ SOURCES = [
 
 def test_extract_ids():
 
-    answer = "报告格式见[资料1]，分工要求见[资料3]。"
+    answer = "事件分级见[资料1]，响应时限见[资料3]。"
 
     result = extract_citation_ids(answer)
 
@@ -69,7 +69,7 @@ def test_multiple_digits():
 
 def test_valid_citations():
 
-    answer = "报告格式见[资料1]，分工要求见[资料3]。"
+    answer = "事件分级见[资料1]，响应时限见[资料3]。"
 
     result = validate_citations(answer, SOURCES)
 
@@ -86,7 +86,7 @@ def test_valid_citations():
 
 def test_invalid_citations():
 
-    answer = "报告要求见[资料1]和[资料5]。"
+    answer = "事件复盘要求见[资料1]和[资料5]。"
 
     result = validate_citations(answer, SOURCES)
 

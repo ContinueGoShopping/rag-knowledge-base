@@ -48,7 +48,7 @@ if __name__ == "__main__":
     require_live()
 
     normal_result = run_rag_test(
-        "课程报告建议写多少页？"
+        "连续请三个工作日的年假，需要提前多久申请？"
     )
 
     assert normal_result["llm_called"] is True

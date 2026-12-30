@@ -6,23 +6,23 @@ from app.services.retriever import retrieve_chunks
 TEST_CASES = [
     # 文档中存在明确答案的问题
     {
-        "question": "课程报告需要写多少页？",
+        "question": "连续请三个工作日的年假，需要提前多久申请？",
         "category": "相关"
     },
     {
-        "question": "是否可以直接使用Redis作为全部中间件实现？",
+        "question": "年假余额可以直接兑换成调休吗？",
         "category": "相关"
     },
     {
-        "question": "大作业是否必须进行故障注入测试？",
+        "question": "连续休六个工作日的年假需要部门负责人会签吗？",
         "category": "相关"
     },
     {
-        "question": "课程作业可以只做Prompt工程吗？",
+        "question": "休假申请提交后就算批准了吗？",
         "category": "相关"
     },
     {
-        "question": "为什么建议使用Mock Agent？",
+        "question": "VPN 客户端报 E701 是什么原因？",
         "category": "相关"
     },
 
@@ -50,15 +50,15 @@ TEST_CASES = [
 
     # 主题相关，但需要检查知识库中是否存在答案
     {
-        "question": "这次课程作业的提交截止日期是什么时候？",
+        "question": "每年集中申报年假计划的截止日期是哪天？",
         "category": "待核实"
     },
     {
-        "question": "这次课程作业占期末成绩的百分之多少？",
+        "question": "未休年假按工资的百分之多少折算？",
         "category": "待核实"
     },
     {
-        "question": "本次课程作业必须使用Python开发吗？",
+        "question": "提交年假申请必须使用公司手机端吗？",
         "category": "待核实"
     }
 ]

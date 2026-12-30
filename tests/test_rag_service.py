@@ -6,7 +6,7 @@ from app.services.rag_service import ask_question
 @requires_live
 def test_rag_service():
 
-    question = "这个作业最后交报告的格式是什么样的？"
+    question = "OPS-INC-42R 谁来建，需要写哪些内容？"
 
     result = ask_question(
         question=question,

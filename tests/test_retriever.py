@@ -6,7 +6,7 @@ from app.services.retriever import retrieve_chunks
 @requires_live
 def test_normal_retrieval():
 
-    question = "总结论文应该采用什么模板，需要写多少页？"
+    question = "VPN 报 E701 应先做什么？重试仍失败要从哪里导出多长时间的诊断包？"
 
     chunks = retrieve_chunks(question, top_k=3)
 
@@ -36,7 +36,7 @@ def test_normal_retrieval():
 def test_top_k():
 
     chunks = retrieve_chunks(
-        "这个作业有什么要求？",
+        "事件复盘表的填写要求是什么？",
         top_k=2
     )
 

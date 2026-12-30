@@ -14,7 +14,7 @@ class RetrievalRequest(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         str_strip_whitespace=True,
-        json_schema_extra={"examples": [{"question": "课程报告需要写多少页？", "top_k": 3}]},
+        json_schema_extra={"examples": [{"question": "连续请三个工作日的年假，需要提前多久申请？", "top_k": 3}]},
     )
     question: str = Field(strict=True, min_length=1, max_length=2000, description="去除首尾空白后的问题")
     top_k: int = Field(default=3, strict=True, ge=1, le=20, description="最多检索的文本块数")

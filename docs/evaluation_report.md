@@ -251,9 +251,20 @@ E 的正确拒答率为 33.33%（2/6），与 A 相同。两者均放行了全�
 
 数据版本 SHA-256 为 `51c875f7b0c1f64b53a9903e17669e57e4a9c553e0057c0518eb9fb3e6d06ae9`。协议文件 SHA-256 为 `c3358bd5a0b2e8843abf9312b76ac0b2982180a621cc280bd68a6912ddc15a3e`。开发集采用协议指定的正式导出版本，保留早期导出。协议中的执行标志记录冻结时的状态，实际执行时间和结果由独立测试目录记录。
 
-### 复算已有结果
+### 公开仓库可以验证什么
 
-公开的[实验参数](evaluation_parameters.json)保留原协议摘要、运行环境、分块与检索配置。[看板数据](../ui/results.json)支持在没有密钥和私有缓存的情况下查看历史结果。原始协议含本机路径，不随项目分发。
+按[快速启动](../README.md#quickstart)安装依赖后，在项目根目录使用虚拟环境的 Python。以下操作均无需密钥或模型权重。
+
+| 目标 | 入口与范围 |
+| --- | --- |
+| 比较分块 | `python -B -m evaluation.chunk_quality --chunk-size 800 --overlap 160` 对比固定与递归分块的长度和证据覆盖。使用[初版开发集](../evaluation/questions.jsonl)，不计算检索排名。 |
+| 检查评测流程 | `python -B -m evaluation` 默认在初版开发集使用模拟向量，写入独立的 `.local_docs/evaluation/mock_*` 目录。分数仅用于检查流程。请勿添加会调用付费服务的 `--live`。 |
+| 回放 V2 历史结果 | `python -m streamlit run streamlit_app.py` 进入「模拟演示」。实验看板展示 A–E 五组汇总，检索策略对比展示 B–E 在固定 800/160 下的逐题候选。自由输入执行本地 BM25。 |
+| 核对 V2 指标 | [看板数据](../ui/results.json)中的 `cases` 和 `chunks` 可与 [V2 标注](../evaluation/datasets/v2/questions.jsonl)对照，按第 1 节口径复算 B–E 的 Top-3 指标。向量列表只保存前三名，无法仅凭该列表重建完整的 5+5 融合输入。 |
+
+A 组（固定 500/100）的 30 道留出题原始记录保存在历史归档。公开仓库只提供该组汇总，不含逐题候选。[冻结参数](evaluation_parameters.json)保留原协议摘要、运行环境与配置。原始协议含本机路径，不随仓库分发。
+
+### 使用历史归档完整复算
 
 完整复算必须使用实验当时的源码和依赖。维护者应将本地归档 `.local_docs/archive/frozen_evaluation_source.zip` 解压到独立目录，复制当时的 `.local_docs/models/mmarco-minilm-int8` 和 `.local_docs/evaluation` 到该目录下的同名位置，在解压目录运行以下命令。后续业务源码发生变化时，原执行器会按设计拒绝混用版本。
 

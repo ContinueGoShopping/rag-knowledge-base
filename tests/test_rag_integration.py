@@ -7,13 +7,13 @@ from app.services.rag_service import ask_question
 
 MOCK_CHUNKS = [
     {
-        "text": "课程报告建议使用IEEE模板。",
+        "text": "事件复盘表由当班负责人创建。",
         "source": "example.pdf",
         "chunk_index": 3,
         "distance": 0.43
     },
     {
-        "text": "课程报告建议撰写6～8页。",
+        "text": "事件复盘表应包含原因、修复措施和跟进人。",
         "source": "example.pdf",
         "chunk_index": 5,
         "distance": 0.48
@@ -22,7 +22,7 @@ MOCK_CHUNKS = [
 
 
 MOCK_LLM_RESULT = {
-    "answer": "课程报告建议使用IEEE模板。[资料1]",
+    "answer": "事件复盘表由当班负责人创建。[资料1]",
     "model": "mock-model",
     "usage": {
         "prompt_tokens": 100,
@@ -66,7 +66,7 @@ class TestRagIntegration(unittest.TestCase):
 
         with self.assertRaises(ValueError):
 
-            ask_question("报告有什么要求？", top_k=0)
+            ask_question("事件复盘表有什么要求？", top_k=0)
 
 
     # 5. 无检索结果测试
@@ -140,7 +140,7 @@ class TestRagIntegration(unittest.TestCase):
             return_value=MOCK_LLM_RESULT
         ) as mock_generate:
 
-            result = ask_question("报告有什么要求？")
+            result = ask_question("事件复盘表有什么要求？")
 
             mock_generate.assert_called_once()
 
@@ -161,7 +161,7 @@ class TestRagIntegration(unittest.TestCase):
     def test_invalid_citation(self):
 
         llm_result = {
-            "answer": "课程报告要求见[资料1][资料9]。",
+            "answer": "事件复盘要求见[资料1][资料9]。",
             "model": "mock-model",
             "usage": None
         }

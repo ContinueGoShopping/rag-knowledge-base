@@ -10,7 +10,7 @@ from app.services.rag_service import ask_question
 def test_relevant_question():
 
     chunks = retrieve_chunks(
-        question="课程报告需要写多少页？",
+        question="连续请三个工作日的年假，需要提前多久申请？",
         top_k=3,
         max_distance=0.65
     )

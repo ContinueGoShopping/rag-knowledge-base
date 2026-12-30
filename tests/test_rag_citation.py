@@ -5,13 +5,13 @@ from app.services.rag_service import ask_question
 
 MOCK_CHUNKS = [
     {
-        "text": "报告建议使用IEEE模板。",
+        "text": "事件复盘表由当班负责人创建。",
         "source": "example.pdf",
         "chunk_index": 3,
         "distance": 0.43
     },
     {
-        "text": "报告建议撰写6～8页。",
+        "text": "事件复盘表应包含原因、修复措施和跟进人。",
         "source": "example.pdf",
         "chunk_index": 5,
         "distance": 0.48
@@ -28,13 +28,13 @@ def test_valid_citations():
     ), patch(
         "app.services.rag_service.generate_answer",
         return_value={
-            "answer": "报告建议使用IEEE模板。[资料1]",
+            "answer": "事件复盘表由当班负责人创建。[资料1]",
             "model": "mock-model",
             "usage": None
         }
     ):
 
-        result = ask_question("报告有什么要求？")
+        result = ask_question("事件复盘表有什么要求？")
 
     assert len(result["retrieved_sources"]) == 2
 
@@ -58,13 +58,13 @@ def test_invalid_citations():
     ), patch(
         "app.services.rag_service.generate_answer",
         return_value={
-            "answer": "报告格式见[资料1]和[资料9]。",
+            "answer": "事件复盘要求见[资料1]和[资料9]。",
             "model": "mock-model",
             "usage": None
         }
     ):
 
-        result = ask_question("报告有什么要求？")
+        result = ask_question("事件复盘表有什么要求？")
 
     assert len(result["cited_sources"]) == 1
 
@@ -82,13 +82,13 @@ def test_no_citations():
     ), patch(
         "app.services.rag_service.generate_answer",
         return_value={
-            "answer": "报告建议使用IEEE模板。",
+            "answer": "事件复盘表由当班负责人创建。",
             "model": "mock-model",
             "usage": None
         }
     ):
 
-        result = ask_question("报告有什么要求？")
+        result = ask_question("事件复盘表有什么要求？")
 
     assert len(result["retrieved_sources"]) == 2
 
